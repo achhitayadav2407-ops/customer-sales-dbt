@@ -1,15 +1,15 @@
 # Customer Sales dbt Project
 
-Python se data extract karke DuckDB warehouse me dala,
-fir dbt se transform karke customer summary banayi.
+Python data extract , upload extracted data in DuckDB warehouse,
+then in DBT transform the data and a make customer summary.
 
 ## Flow
 extract.py -> warehouse.duckdb (raw) -> dbt models -> customer_summary
 
 ## Models
-- stg_customers: naam trim, email lower
-- stg_orders: galat amount wale order hataye
-- customer_summary: LEFT JOIN se har customer ka total order aur amount
+- stg_customers:  trim name, email lower
+- stg_orders: remove orders where amount is wrong
+- customer_summary: Using LEFT JOIN create customer total order and  amount
 
 ## Run
 python extract.py
